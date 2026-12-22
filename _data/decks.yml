@@ -1,7 +1,6 @@
 # Stories grouped by a tag show as one deck on the Fabrications tiles page.
 # (Stories with "series:" in their front matter are decks automatically.)
-# Example:
-# - tag: Roots
-#   title: Roots
-#   hook: ""
-[]
+# To put a story in a deck, give it the deck's tag. Remove the tag to take it out.
+- tag: Loose papers
+  title: Loose papers
+  hook: ""

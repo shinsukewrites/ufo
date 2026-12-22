@@ -52,6 +52,9 @@ content:
       - name: content_note
         label: Note above the post (optional, one line, e.g. for sensitive subjects)
         type: string
+      - name: quote
+        label: A line from the story for its Fabrications tile (optional, your exact words)
+        type: string
       - name: thumbnail
         label: Picture for lists and link previews (optional)
         type: image
