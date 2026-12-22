@@ -1,5 +1,7 @@
 # How to add a post
 
+The everyday way is the editor (Pages CMS). Jim's step-by-step card, "Weekly routine: write and post", covers it: https://claude.ai/artifact/EpduEWkLmhVNFqgpXkzBXE. The notes below are for editing files directly on GitHub.
+
 Every post is one text file in the `_posts` folder. The old posts from 2011 to 2023 live in `_posts/archive`, which Pages CMS shows as **Old posts**, so the main Posts list stays short and quick to open.
 
 1. On GitHub, open the `_posts` folder and choose **Add file → Create new file**.
@@ -25,19 +27,8 @@ Use `categories: [fabrications]` for stories and fiction, or
 
 - *Italics* with single stars, **bold** with double stars.
 - A quote: start the line with `> `.
-- A picture: upload it into `assets/img/posts/`, then write
-  `![What the picture shows]({{ '/assets/img/posts/my-picture.jpg' | relative_url }})`.
+- A picture: upload it into `assets/img/posts/` and use the `image:` line (see "A picture at the top of a post" below), not a picture inside the text.
 - The first paragraph is shown as the post's teaser in lists.
-
-## Things to replace
-
-Boxes with a dashed orange border on the site are placeholders. Their text is in
-`index.md` (welcome), `about.md`, `fabrications/index.md` and `offerings/index.md`.
-Your name for the footer is `author:` in `_config.yml`.
-
-## If you rename the repository
-
-Change `baseurl:` in `_config.yml` to the new name (for example `"/new-name"`).
 
 ## Drafts: see a post on the site before it goes live
 
