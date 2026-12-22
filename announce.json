@@ -3,10 +3,11 @@ layout: null
 permalink: /announce.json
 sitemap: false
 ---
+{%- comment -%} Short posts (150 words or fewer) also carry "full", their whole text, so the email can hold the piece itself. {%- endcomment -%}
 {%- comment -%} Live posts, for the job that drafts an email in Buttondown when a new post goes up. {%- endcomment -%}
 {%- assign live = site.posts | where_exp: "p", "p.draft != true" -%}
 [
 {%- for p in live -%}
-{"url":{{ p.url | absolute_url | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%-d %B %Y" | jsonify }},"opening":{{ p.content | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}}{% unless forloop.last %},{% endunless %}
+{"url":{{ p.url | absolute_url | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%-d %B %Y" | jsonify }},"opening":{{ p.content | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}{% assign n = p.content | strip_html | number_of_words %}{% if n <= 150 %},"full":{{ p.content | strip | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 ]

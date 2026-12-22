@@ -62,7 +62,10 @@ def main():
         print("BUTTONDOWN_API_KEY is not set, so no drafts made. New posts:", [p["title"] for p in new])
         return
     for p in reversed(new):  # oldest first
-        section = f"{MARK}\n**{p['title']}**\n\n{p['opening']}\n\n[Read “{p['title']}” on the blog]({p['url']})\n"
+        if p.get("full"):  # a short piece goes in whole, then a link for comments
+            section = f"{MARK}\n**{p['title']}**\n\n{p['full']}\n\n[“{p['title']}” on the blog]({p['url']})\n"
+        else:
+            section = f"{MARK}\n**{p['title']}**\n\n{p['opening']}\n\n[Read “{p['title']}” on the blog]({p['url']})\n"
         waiting = find_waiting_draft()
         if waiting:
             # Add to the draft that is still waiting, after anything Jim has written there.
