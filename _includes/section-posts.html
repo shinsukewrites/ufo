@@ -23,7 +23,8 @@ How a section page lays out its posts. site.section_arrange chooses:
           <span class="tile-title">{{ pin }}</span>
           <span class="tile-meta">{{ deckposts.size }} posts · {% include words.html n=total %} words</span>
           <span class="tile-hook"></span>
-          <span class="deck-toggle"></span>
+          
+          <span class="deck-dots" aria-hidden="true">{% for p in deckposts limit: 12 %}<i></i>{% endfor %}</span>
         </span>
       </summary>
       <ol class="deck-list">

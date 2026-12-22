@@ -31,7 +31,8 @@ hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck)
           <span class="tile-title">{{ dtitle }}</span>
           <span class="tile-meta">{{ deckposts.size }} {% if post.series %}parts{% elsif deckposts.size == 1 %}piece{% else %}pieces{% endif %} · {% include words.html n=total %} words</span>
           <span class="tile-hook">{{ dhook | default: first.hook }}</span>{% assign q = dquote | default: first.quote %}{% if q %}<span class="tile-quote">{{ q }}</span>{% endif %}
-          <span class="deck-toggle"></span>
+          
+          <span class="deck-dots" aria-hidden="true">{% for p in deckposts limit: 12 %}<i></i>{% endfor %}</span>
         </span>
       </summary>
       <ol class="deck-list">
