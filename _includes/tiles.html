@@ -8,13 +8,13 @@ hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck)
 {%- assign done = "|" -%}
 <div class="tiles">
 {%- for post in live -%}
-  {%- assign key = nil -%}{%- assign deckposts = nil -%}{%- assign dhook = nil -%}{%- assign dtitle = nil -%}
+  {%- assign key = nil -%}{%- assign deckposts = nil -%}{%- assign dhook = nil -%}{%- assign dtitle = nil -%}{%- assign dmotif = nil -%}
   {%- if post.series -%}
     {%- assign key = post.series -%}{%- assign dtitle = post.series -%}
     {%- assign deckposts = include.posts | where: "series", post.series | where_exp: "p", "p.draft != true" | sort: "part" -%}
   {%- else -%}
     {%- for d in site.data.decks -%}{%- if post.tags contains d.tag -%}
-      {%- assign key = d.tag -%}{%- assign dtitle = d.title -%}{%- assign dhook = d.hook -%}
+      {%- assign key = d.tag -%}{%- assign dtitle = d.title -%}{%- assign dhook = d.hook -%}{%- assign dmotif = d.motif -%}
       {%- assign deckposts = include.posts | where_exp: "p", "p.draft != true" | where_exp: "p", "p.tags contains d.tag" | sort: "date" -%}{%- break -%}
     {%- endif -%}{%- endfor -%}
   {%- endif -%}
@@ -26,7 +26,7 @@ hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck)
     {%- assign first = deckposts | first -%}
     <details class="tile deck" data-what="{% if post.series %}parts{% else %}posts{% endif %}">
       <summary>
-        <span class="tile-pic">{% include tile-pic.html post=first %}</span>
+        <span class="tile-pic">{% if dmotif %}<img class="tile-motif" src="{{ dmotif | relative_url }}" alt="">{% else %}{% include tile-pic.html post=first %}{% endif %}</span>
         <span class="tile-text">
           <span class="tile-title">{{ dtitle }}</span>
           <span class="tile-meta">{{ deckposts.size }} {% if post.series %}parts{% elsif deckposts.size == 1 %}piece{% else %}pieces{% endif %} · {% include words.html n=total %} words</span>
