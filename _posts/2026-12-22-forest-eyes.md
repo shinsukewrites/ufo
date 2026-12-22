@@ -3,7 +3,7 @@ title: Forest eyes
 categories:
   - fabrications
 date: 2026-12-22
-draft: true
+draft: false
 tags:
   - Loose papers
 comments: true
