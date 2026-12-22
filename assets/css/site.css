@@ -360,8 +360,10 @@ a.tile:hover, .deck > summary:hover { transform: translateY(-3px) rotate(-.4deg)
 .deck .tile-hook:empty { display: none; }
 /* Jim, 2026-12-22: "spread the deck" / "gather the deck", same font and italics as the "7 parts" line */
 .deck-toggle { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--loop); text-decoration: underline dotted; text-underline-offset: .2em; }
-.deck[data-what] .deck-toggle::after { content: "spread the deck ▾"; }
-.deck[data-what][open] .deck-toggle::after { content: "gather the deck ▴"; }
+/* Jim, 2026-12-22 (later): the whole card opens the deck, so the words went; a small arrow stays as the hint. */
+.deck[data-what] .deck-toggle::after { content: "▾"; }
+.deck[data-what][open] .deck-toggle::after { content: "▴"; }
+.deck-toggle { text-decoration: none; }
 @media (max-width: 560px) { .deck-toggle { font-size: .8rem; } }
 /* Fabrications tiles: a short quote from the story */
 .tile-quote { display: block; margin-top: .45rem; font-style: italic; font-size: .98rem; line-height: 1.35; color: var(--ink); }

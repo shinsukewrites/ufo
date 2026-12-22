@@ -8,13 +8,13 @@ hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck)
 {%- assign done = "|" -%}
 <div class="tiles">
 {%- for post in live -%}
-  {%- assign key = nil -%}{%- assign deckposts = nil -%}{%- assign dhook = nil -%}{%- assign dtitle = nil -%}{%- assign dmotif = nil -%}
+  {%- assign key = nil -%}{%- assign deckposts = nil -%}{%- assign dhook = nil -%}{%- assign dtitle = nil -%}{%- assign dmotif = nil -%}{%- assign dquote = nil -%}
   {%- if post.series -%}
     {%- assign key = post.series -%}{%- assign dtitle = post.series -%}
     {%- assign deckposts = include.posts | where: "series", post.series | where_exp: "p", "p.draft != true" | sort: "part" -%}
   {%- else -%}
     {%- for d in site.data.decks -%}{%- if post.tags contains d.tag -%}
-      {%- assign key = d.tag -%}{%- assign dtitle = d.title -%}{%- assign dhook = d.hook -%}{%- assign dmotif = d.motif -%}
+      {%- assign key = d.tag -%}{%- assign dtitle = d.title -%}{%- assign dhook = d.hook -%}{%- assign dmotif = d.motif -%}{%- assign dquote = d.quote -%}
       {%- assign deckposts = include.posts | where_exp: "p", "p.draft != true" | where_exp: "p", "p.tags contains d.tag" | sort: "date" -%}{%- break -%}
     {%- endif -%}{%- endfor -%}
   {%- endif -%}
@@ -30,7 +30,7 @@ hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck)
         <span class="tile-text">
           <span class="tile-title">{{ dtitle }}</span>
           <span class="tile-meta">{{ deckposts.size }} {% if post.series %}parts{% elsif deckposts.size == 1 %}piece{% else %}pieces{% endif %} · {% include words.html n=total %} words</span>
-          <span class="tile-hook">{{ dhook | default: first.hook }}</span>{% if first.quote %}<span class="tile-quote">{{ first.quote }}</span>{% endif %}
+          <span class="tile-hook">{{ dhook | default: first.hook }}</span>{% assign q = dquote | default: first.quote %}{% if q %}<span class="tile-quote">{{ q }}</span>{% endif %}
           <span class="deck-toggle"></span>
         </span>
       </summary>
