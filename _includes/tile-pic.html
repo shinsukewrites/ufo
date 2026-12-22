@@ -1,0 +1,4 @@
+{%- assign pic = include.post.image | default: include.post.thumbnail -%}
+{%- if pic -%}{%- capture tsrc %}{% include thumb-path.html src=pic %}{% endcapture -%}
+<img src="{{ tsrc | strip | relative_url }}" alt="" loading="lazy">
+{%- else -%}<img class="tile-motif" src="{{ '/assets/img/maple-leaf.png' | relative_url }}" alt="">{%- endif -%}

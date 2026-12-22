@@ -1,0 +1,53 @@
+# When a new post goes live, put a DRAFT email for it in Buttondown.
+# It never sends anything: Jim opens Buttondown and presses Send.
+# Switched off until the BUTTONDOWN_API_KEY secret is added in
+# Settings > Secrets and variables > Actions.
+name: Email drafts for new posts
+
+on:
+  push:
+    branches: [main]
+    paths: ["_posts/**"]
+  schedule:
+    - cron: "20 6 * * *"   # after the daily rebuild, for scheduled posts
+  workflow_dispatch:
+    inputs:
+      check_only:
+        description: "Only test the Buttondown key (makes one test draft, sends nothing)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: email-drafts
+  cancel-in-progress: false
+
+jobs:
+  drafts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Build the site to see which posts are live
+        run: |
+          gem install --no-document jekyll jekyll-feed jekyll-seo-tag kramdown-parser-gfm
+          JEKYLL_NO_BUNDLER_REQUIRE=true jekyll build
+      - name: Make Buttondown drafts for new posts
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          CHECK_ONLY: ${{ inputs.check_only }}
+        run: python3 .github/scripts/draft_new_post_emails.py
+      - name: Remember which posts have had a draft
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898099+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet .github/emailed-posts.txt; then
+            git add .github/emailed-posts.txt
+            git commit -m "Note posts that now have an email draft"
+            git pull --rebase origin main && git push
+          fi

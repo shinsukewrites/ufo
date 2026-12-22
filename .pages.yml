@@ -1,0 +1,122 @@
+# Settings for Pages CMS (https://app.pagescms.org), a friendly editor for
+# writing posts in the browser, on a computer or a phone.
+media:
+  input: assets/img/posts
+  output: /assets/img/posts
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, categories, date, draft]
+      sort: [date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: categories
+        label: Section
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: fabrications
+              label: Fabrications (stories)
+            - value: offerings
+              label: Offerings (posts and musings)
+      - name: date
+        label: Date (a future date schedules the post)
+        type: date
+      - name: draft
+        label: Draft (hidden from the site's lists)
+        type: boolean
+        default: true
+      - name: tags
+        label: Tags (posts that share a tag link to each other)
+        type: string
+        list: true
+      - name: series
+        label: Series name, for a story told in parts (optional)
+        type: string
+      - name: part
+        label: Part number in the series (optional)
+        type: number
+      - name: comments
+        label: Allow comments on this post
+        type: boolean
+        default: true
+      - name: content_note
+        label: Note above the post (optional, one line, e.g. for sensitive subjects)
+        type: string
+      - name: thumbnail
+        label: Picture for lists and link previews (optional)
+        type: image
+      - name: image
+        label: Picture at the top of the post (optional)
+        type: image
+      - name: image_alt
+        label: What the top picture shows, for screen readers (optional)
+        type: string
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: archive
+    label: Old posts (2011-2023)
+    type: collection
+    path: _posts/archive
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, categories, date, draft]
+      sort: [date]
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: categories
+        label: Section
+        type: select
+        options:
+          multiple: true
+          values:
+            - value: fabrications
+              label: Fabrications (stories)
+            - value: offerings
+              label: Offerings (posts and musings)
+      - name: date
+        label: Date (a future date schedules the post)
+        type: date
+      - name: draft
+        label: Draft (hidden from the site's lists)
+        type: boolean
+        default: true
+      - name: tags
+        label: Tags (posts that share a tag link to each other)
+        type: string
+        list: true
+      - name: series
+        label: Series name, for a story told in parts (optional)
+        type: string
+      - name: part
+        label: Part number in the series (optional)
+        type: number
+      - name: content_note
+        label: Note above the post (optional, one line, e.g. for sensitive subjects)
+        type: string
+      - name: thumbnail
+        label: Picture for lists and link previews (optional)
+        type: image
+      - name: image
+        label: Picture at the top of the post (optional)
+        type: image
+      - name: image_alt
+        label: What the top picture shows, for screen readers (optional)
+        type: string
+      - name: body
+        label: Post
+        type: rich-text

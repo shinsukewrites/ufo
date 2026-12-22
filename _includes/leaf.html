@@ -1,0 +1,2 @@
+{%- assign m = include.motif | default: "maple-leaf" -%}
+<img class="motif {{ include.class }}" src="{{ '/assets/img/' | append: m | append: '.png' | relative_url }}" alt="" aria-hidden="true">

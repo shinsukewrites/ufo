@@ -1,0 +1,20 @@
+---
+title: "A tale of two cats"
+date: 2013-05-31
+categories: [offerings]
+draft: false
+thumbnail: /assets/img/posts/2013-05-31-a-tale-of-two-cats-thumb.jpg
+image: /assets/img/posts/2013-05-31-a-tale-of-two-cats.jpg
+image_alt: "A grumpy old ginger cat sitting beside a pink stuffed toy cat on a grey city windowsill, a single dark rain cloud above a patch of blue sky outside"
+tags:
+  - The Captain
+---
+Captain is the ginger one, Bagpuss is the pink one. They live with me and my wife, PW, in a mostly grey city in Britain. Sometimes, like today, the skies clear and the city is transformed; then the city remembers how grumpy and miserable it likes to be, and sends a few black clouds to restore the proper mood. The clouds usually arrive just as people are preparing to light a barbecue, or are thinking that they should root out their sunglasses. I like the city. It’s got character and atmosphere; and it’s taught me to be both suspicious of too much sunshine, and to treasure it when it arrives. Captain (sometimes known as ‘the captain’, but more often referred to as ‘the evil ginger fecker-mecker) has lived in this city his whole life. He hates travelling, but he has had to move house three times. He was brought home from where my sister worked, a snotty kitten that could fit on the palm of her hand. Later, he was dragged - protesting all the way - to a rat-infested house on the other side of town. I think he liked it there. He claimed an entire derelict building as his own, and styled himself as some kind of avenging god among the rats. He was moved one more time, when my sister left for the other side of the planet. I think he still misses my sister and the dog, although it is notoriously difficult to tell what a cat is thinking.
+
+Captain is becoming old. He mutters to himself and broods if there are any changes in his home. Although it is difficult to know what he’s thinking, or if he’s thinking anything at all, I’m sure that he’s decided that enough is enough. He won’t be moved again. And if I come home late, he meh-mehs furiously, demanding to know where I have been. He’s a lot like me: selfish, querulous and grumpy, so we get on pretty well.
+
+PW is a cat person, but in a Platonic kind of way. She likes the idea of cats, and finds cat dolls and pictures cute. There does seem to be some kind of sinister cat cult in this world, with the headquarters possibly in Japan, which indoctrinates children with images of Hello Kitty and Doraemon. Unfortunately for PW, the captain is about as far from Hello Kitty as can be imagined, and I think he was a bit of a shock to her. ‘Is that really a cat? Really? Hmm…’
+
+PW does like the Bagpuss. The Bagpuss doesn’t bite, scratch, produce odd odours, or wake people in the small hours of the morning. It also has a convenient receptacle in its stomach, which can be filled with some kind of boiling liquid. This is quite beneficial in the damp, grey city. I believe it’s known as ‘a hot water bottle’.
+
+I don’t actually know where the Bagpuss came from. I think it was a present from one of my sister’s friends, but it had been with her for as long as I can remember. It may well be older than the captain. Unlike the captain, the Bagpuss did travel with my sister to the other side of the planet. And, nearly a year and a half ago, it came back to the grey city without my sister. So that’s the story of how the two cats were reunited and re-homed. They’re both strands in a bigger story; we’re all strands in a bigger story. One of the cats is a symbol, even though it is nothing but a synthetic product. The other cat, despite the fact that the cells which make its body have been completely replaced countless times over the years, is an actual, living connection to the past - a life that has known my sister, a life that would not be here if it was not for her. Both the cats are important to me and PW, even if I secretly agree with her when she loses patience with the captain, and calls him an ‘eyesore’ and ‘a disgrace to the family’. He’s still worlds better than Hello Kitty, though.

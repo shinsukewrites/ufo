@@ -1,0 +1,59 @@
+{%- comment -%}
+Fabrications as tiles. A story told in parts ("series:") or a tag listed in _data/decks.yml
+shows as one deck; open it to see its stories in order. Each tile has room for a one-line
+hook ("hook:" in the story's front matter, or in _data/decks.yml for a tag deck).
+{%- endcomment -%}
+{%- assign live = include.posts | where_exp: "p", "p.draft != true" -%}
+{%- assign decktags = site.data.decks | map: "tag" -%}
+{%- assign done = "|" -%}
+<div class="tiles">
+{%- for post in live -%}
+  {%- assign key = nil -%}{%- assign deckposts = nil -%}{%- assign dhook = nil -%}{%- assign dtitle = nil -%}
+  {%- if post.series -%}
+    {%- assign key = post.series -%}{%- assign dtitle = post.series -%}
+    {%- assign deckposts = include.posts | where: "series", post.series | where_exp: "p", "p.draft != true" | sort: "part" -%}
+  {%- else -%}
+    {%- for d in site.data.decks -%}{%- if post.tags contains d.tag -%}
+      {%- assign key = d.tag -%}{%- assign dtitle = d.title -%}{%- assign dhook = d.hook -%}
+      {%- assign deckposts = include.posts | where_exp: "p", "p.draft != true" | where_exp: "p", "p.tags contains d.tag" | sort: "date" -%}{%- break -%}
+    {%- endif -%}{%- endfor -%}
+  {%- endif -%}
+  {%- if key -%}
+    {%- assign mark = "|" | append: key | append: "|" -%}
+    {%- if done contains mark -%}{%- continue -%}{%- endif -%}
+    {%- assign done = done | append: key | append: "|" -%}
+    {%- assign total = 0 -%}{%- for p in deckposts -%}{%- assign n = p.content | number_of_words -%}{%- assign total = total | plus: n -%}{%- endfor -%}
+    {%- assign first = deckposts | first -%}
+    <details class="tile deck" data-what="{% if post.series %}parts{% else %}posts{% endif %}">
+      <summary>
+        <span class="tile-pic">{% include tile-pic.html post=first %}</span>
+        <span class="tile-text">
+          <span class="tile-title">{{ dtitle }}</span>
+          <span class="tile-meta">{{ deckposts.size }} parts · {% include words.html n=total %} words</span>
+          <span class="tile-hook">{{ dhook | default: first.hook }}</span>{% if first.quote %}<span class="tile-quote">{{ first.quote }}</span>{% endif %}
+          <span class="deck-toggle"></span>
+        </span>
+      </summary>
+      <ol class="deck-list">
+      {%- for p in deckposts %}
+        <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="tile-meta">{% assign n = p.content | number_of_words %}{% include words.html n=n %} words</span></li>
+      {%- endfor %}
+      </ol>
+      {%- unless post.series -%}
+      {%- assign all = site.tags[key] | where_exp: "p", "p.draft != true" -%}
+      {%- if all.size > deckposts.size %}<p class="deck-more"><a href="{{ '/tags/' | relative_url }}#{{ key | slugify }}">All {{ all.size }} posts in the {{ dtitle }} thread</a>, including {{ all.size | minus: deckposts.size }} in Offerings</p>{% endif -%}
+      {%- endunless -%}
+    </details>
+  {%- else -%}
+    {%- assign n = post.content | number_of_words -%}
+    <a class="tile" href="{{ post.url | relative_url }}">
+      <span class="tile-pic">{% include tile-pic.html post=post %}</span>
+      <span class="tile-text">
+        <span class="tile-title">{{ post.title }}</span>
+        <span class="tile-meta">{{ post.date | date: "%Y" }} · {% include words.html n=n %} words</span>
+        <span class="tile-hook">{{ post.hook }}</span>{% if post.quote %}<span class="tile-quote">{{ post.quote }}</span>{% endif %}
+      </span>
+    </a>
+  {%- endif -%}
+{%- endfor -%}
+</div>

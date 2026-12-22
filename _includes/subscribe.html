@@ -1,0 +1,15 @@
+{%- comment -%}
+Email sign-up (Buttondown). Shows only when site.buttondown_username is set in _config.yml.
+A plain form post, as Buttondown's docs ask, so readers can finish any check on Buttondown's page.
+{%- endcomment -%}
+{%- if site.buttondown_username and site.buttondown_username != "" -%}
+<form class="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/{{ site.buttondown_username }}" method="post" target="_blank">
+  <label for="bd-email" class="subscribe-line">{{ site.subscribe_line }}</label>
+  <span class="subscribe-row">
+    <input type="email" name="email" id="bd-email" placeholder="your@email.com" required autocomplete="email">
+    <input type="hidden" name="embed" value="1">
+    <button type="submit">Subscribe</button>
+  </span>
+  {%- if site.subscribe_note %}<span class="subscribe-note">{{ site.subscribe_note }}</span>{% endif %}
+</form>
+{%- endif -%}

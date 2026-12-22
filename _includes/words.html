@@ -1,0 +1,2 @@
+{%- comment -%}Print a word count like 1,430.{%- endcomment -%}
+{%- assign w = include.n | plus: 0 -%}{%- if w >= 1000 -%}{%- assign th = w | divided_by: 1000 -%}{%- assign rest = w | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}{{ th }},{{ rest }}{%- else -%}{{ w }}{%- endif -%}

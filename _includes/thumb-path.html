@@ -1,0 +1,2 @@
+{%- comment -%}Normalise a picture path. Older posts saved it with the old /ufo prefix; drop that.{%- endcomment -%}
+{%- assign tp = include.src -%}{%- assign head = tp | slice: 0, 5 -%}{%- if head == "/ufo/" -%}{%- assign tp = tp | replace_first: "/ufo/", "/" -%}{%- endif -%}{%- if site.baseurl != "" -%}{%- assign pre = site.baseurl | append: "/" -%}{%- if tp contains pre -%}{%- assign tp = tp | replace_first: pre, "/" -%}{%- endif -%}{%- endif -%}{{ tp }}

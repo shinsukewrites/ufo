@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if page.draft or page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% seo %}
+  {%- if page.image -%}{%- comment -%} jekyll-seo-tag already writes the sharing picture from page.image {%- endcomment -%}
+  {%- elsif page.thumbnail %}{% capture tsrc %}{% include thumb-path.html src=page.thumbnail %}{% endcapture %}
+  <meta property="og:image" content="{{ tsrc | strip | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="{{ tsrc | strip | absolute_url }}">
+  {%- else %}
+  <meta property="og:image" content="{{ '/assets/img/banner-paper-boat-1200.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ '/assets/img/banner-paper-boat-1200.jpg' | absolute_url }}">{% endif %}
+  {% feed_meta %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/icon-boat.svg' | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icon-boat-32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/icon-boat-180.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body class="layout-{{ page.layout | default: 'none' }}">
+  <a class="skip" href="#main">Skip to the writing</a>
+  <header class="masthead">
+    <picture>
+      <source media="(max-width: 900px)" srcset="{{ '/assets/img/banner-paper-boat-1200.jpg' | relative_url }}">
+      <img class="banner" src="{{ '/assets/img/banner-paper-boat.jpg' | relative_url }}" alt="A paper boat, folded from a page of handwriting, floats on a night sea towards a green lighthouse under the stars.">
+    </picture>
+    <a class="site-title" href="{{ '/' | relative_url }}">
+      <span class="t-line">Unquiet</span>
+      <span class="t-line">Fabrications</span>
+      <span class="t-line"><span class="amp">&amp;</span> Offerings</span>
+    </a>
+  </header>
+  <nav class="site-nav" aria-label="Main">
+    <img class="drifting-boat" src="{{ '/assets/img/paper-boat.png' | relative_url }}" alt="" aria-hidden="true">
+    <script>
+      /* Keep the boat on one shared clock, so it carries on from the same spot when you change page. */
+      (function () {
+        var b = document.currentScript.previousElementSibling, t = Date.now();
+        b.style.animationDelay = '-' + (t % 140000) + 'ms, -' + (t % 5000) + 'ms';
+      })();
+    </script>
+    {%- assign here = page.url -%}
+    <a href="{{ '/' | relative_url }}" {% if here == '/' %}aria-current="page"{% endif %}>Welcome</a>
+    <a href="{{ '/fabrications/' | relative_url }}" {% if page.section == 'fabrications' %}aria-current="page"{% endif %}><span class="nav-name">Fabrications</span><span class="nav-sub">stories</span></a>
+    <a href="{{ '/offerings/' | relative_url }}" {% if page.section == 'offerings' %}aria-current="page"{% endif %}><span class="nav-name">Offerings</span><span class="nav-sub">posts</span></a>
+    <a href="{{ '/about/' | relative_url }}" {% if here == '/about/' %}aria-current="page"{% endif %}>About</a>
+  </nav>
+  <main id="main" class="page">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <img class="footer-boat" src="{{ '/assets/img/paper-boat.png' | relative_url }}" alt="A little paper boat afloat on the night sea">
+    {% include subscribe.html %}
+    <p>Unquiet Fabrications and Offerings · <a href="{{ '/feed.xml' | relative_url }}">Follow by feed</a></p>
+    <p class="small">© {{ 'now' | date: "%Y" }} {{ site.author }}. Words by {{ site.author }}. Pictures made with AI, unless marked. Please ask before borrowing.</p>
+  </footer>
+  {%- comment -%} GoatCounter visit counter: no cookies, nothing shown to readers. {%- endcomment %}
+  <script data-goatcounter="https://unquietfabrications.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){function o(){var h=location.hash.slice(1);if(!h)return;var d=document.getElementById(h);if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView({block:"start"});}}o();window.addEventListener("hashchange",o);})();
+</script>
+</body>
+</html>

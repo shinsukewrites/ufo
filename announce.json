@@ -1,0 +1,12 @@
+---
+layout: null
+permalink: /announce.json
+sitemap: false
+---
+{%- comment -%} Live posts, for the job that drafts an email in Buttondown when a new post goes up. {%- endcomment -%}
+{%- assign live = site.posts | where_exp: "p", "p.draft != true" -%}
+[
+{%- for p in live -%}
+{"url":{{ p.url | absolute_url | jsonify }},"title":{{ p.title | jsonify }},"date":{{ p.date | date: "%-d %B %Y" | jsonify }},"opening":{{ p.content | strip_html | normalize_whitespace | truncatewords: 60 | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+]

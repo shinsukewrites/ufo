@@ -1,0 +1,33 @@
+{%- assign shown = include.posts | where_exp: "p", "p.draft != true" -%}
+{%- assign motifs = "maple-leaf,sycamore-seed,butterfly,sycamore-seed-green" | split: "," -%}
+{%- comment -%} A series shows once in lists, as its first part; each part's page lists all the parts. {%- endcomment -%}
+{%- assign lim = include.limit | default: 100000 -%}
+{%- assign count = 0 -%}
+{%- if shown.size > 0 -%}
+<ul class="post-list">
+  {%- for post in shown -%}
+  {%- if post.series and post.part and post.part != 1 -%}{%- continue -%}{%- endif -%}
+  {%- if count >= lim -%}{%- break -%}{%- endif -%}
+  {%- assign count = count | plus: 1 -%}
+  <li>
+    <a class="post-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      {%- if post.thumbnail -%}
+      {%- capture tsrc %}{% include thumb-path.html src=post.thumbnail %}{% endcapture -%}
+      <img src="{{ tsrc | strip | relative_url }}" alt="" loading="lazy">
+      {%- else -%}
+      {%- assign mi = forloop.index0 | modulo: 4 -%}
+      <img class="thumb-motif" src="{{ '/assets/img/' | append: motifs[mi] | append: '.png' | relative_url }}" alt="">
+      {%- endif -%}
+    </a>
+    <div class="post-text">
+      <a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <span class="post-meta">{{ post.date | date: "%-d %B %Y" }}{% if post.series %}{% assign nparts = site.posts | where: "series", post.series | where_exp: "q", "q.draft != true" %} · a story in {{ nparts.size }} parts{% endif %}{% if include.show_section %} · {{ post.categories | first | capitalize }}{% endif %}</span>
+      {% include tag-chips.html tags=post.tags %}
+      {%- if post.excerpt and include.compact != true %}<div class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</div>{% endif -%}
+    </div>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- else -%}
+<p class="empty">{{ include.empty }}</p>
+{%- endif -%}

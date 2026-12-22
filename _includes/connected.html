@@ -1,0 +1,46 @@
+{%- comment -%} The other parts of a series, then other posts that share a tag. Drafts are left out. {%- endcomment -%}
+{%- comment -%} A post that is an excerpt of a series (front matter `excerpt_of: <series>`) lists that series' parts too. {%- endcomment -%}
+{%- assign sname = page.series | default: page.excerpt_of -%}
+{%- if sname -%}
+{%- comment -%} On a draft, its draft sister parts are listed too, so a whole series can be previewed before it goes live. {%- endcomment -%}
+{%- if page.draft -%}{%- assign parts = site.posts | where: "series", sname | sort: "part" -%}{%- else -%}{%- assign parts = site.posts | where: "series", sname | where_exp: "p", "p.draft != true" | sort: "part" -%}{%- endif -%}
+{%- if parts.size > 1 or page.draft or page.excerpt_of and parts.size > 0 -%}
+<section class="connected">
+  <h2>{{ sname }}</h2>
+  <ol class="series-list">
+  {%- for p in parts %}
+    <li>{% if p.url == page.url %}<strong>{{ p.title }}</strong> (you are here){% else %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}</li>
+  {%- endfor %}
+  </ol>
+</section>
+{%- endif -%}
+{%- endif -%}
+{%- if page.tags.size > 0 -%}
+{%- assign seen = "|" | append: page.url | append: "|" -%}
+{%- assign shown_count = 0 -%}
+{%- capture items -%}
+{%- for p in site.posts -%}
+  {%- if p.draft == true -%}{%- continue -%}{%- endif -%}
+  {%- if page.series and p.series == page.series -%}{%- continue -%}{%- endif -%}
+  {%- assign key = "|" | append: p.url | append: "|" -%}
+  {%- if seen contains key -%}{%- continue -%}{%- endif -%}
+  {%- assign shared = false -%}
+  {%- for t in p.tags -%}{%- if page.tags contains t -%}{%- assign shared = t -%}{%- break -%}{%- endif -%}{%- endfor -%}
+  {%- if shared -%}
+    {%- assign shown_count = shown_count | plus: 1 -%}
+    {%- if shown_count > 3 -%}{%- continue -%}{%- endif -%}
+    {%- assign seen = seen | append: p.url | append: "|" -%}
+    <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="post-meta">{{ p.date | date: "%Y" }}, {{ shared }}</span></li>
+  {%- endif -%}
+{%- endfor -%}
+{%- endcapture -%}
+{%- if items != "" -%}
+<section class="connected">
+  <h2>More in this thread</h2>
+  <ul>{{ items }}</ul>
+  {%- if shown_count > 3 %}
+  <p class="more-in-thread">More in {% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+  {%- endif %}
+</section>
+{%- endif -%}
+{%- endif -%}

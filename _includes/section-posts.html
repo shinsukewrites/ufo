@@ -1,0 +1,75 @@
+{%- comment -%}
+How a section page lays out its posts. site.section_arrange chooses:
+  year   - folded by year, newest year open
+  thread - folded by thread (first tag), untagged posts last
+  more   - the newest ten, with a "Show more" button
+  (empty) - one long list
+{%- endcomment -%}
+{%- assign live = include.posts | where_exp: "p", "p.draft != true" -%}
+{%- assign mode = include.mode | default: site.section_arrange -%}
+{%- if mode == "tiles" -%}
+  {% include tiles.html posts=live %}
+{%- elsif mode == "year" -%}
+  {%- if include.pinned -%}<div class="tiles pinned-decks">
+  {%- for pin in include.pinned -%}
+  {%- assign deckposts = site.tags[pin] | where_exp: "p", "p.draft != true" | sort: "date" -%}
+  {%- if deckposts.size > 0 -%}
+    {%- assign total = 0 -%}{%- for p in deckposts -%}{%- assign n = p.content | number_of_words -%}{%- assign total = total | plus: n -%}{%- endfor -%}
+    {%- assign first = deckposts | first -%}
+    <details class="tile deck" data-what="posts" id="{{ pin | slugify }}">
+      <summary>
+        <span class="tile-pic">{% include tile-pic.html post=first %}</span>
+        <span class="tile-text">
+          <span class="tile-title">{{ pin }}</span>
+          <span class="tile-meta">{{ deckposts.size }} posts · {% include words.html n=total %} words</span>
+          <span class="tile-hook"></span>
+          <span class="deck-toggle"></span>
+        </span>
+      </summary>
+      <ol class="deck-list">
+      {%- for p in deckposts %}
+        <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a> <span class="tile-meta">{{ p.date | date: "%Y" }}</span></li>
+      {%- endfor %}
+      </ol>
+    </details>
+  {%- endif -%}
+  {%- endfor -%}
+  </div>{%- endif -%}
+  {%- assign years = live | group_by_exp: "p", "p.date | date: '%Y'" -%}
+  {%- for y in years -%}
+  {%- assign listed = 0 -%}{%- for p in y.items -%}{%- if p.series == nil or p.part == nil or p.part == 1 -%}{%- assign listed = listed | plus: 1 -%}{%- endif -%}{%- endfor -%}
+  <details class="fold"{% if forloop.first %} open{% endif %}>
+    <summary><span class="fold-name">{{ y.name }}</span> <span class="fold-count">{{ listed }} {% if listed == 1 %}post{% else %}posts{% endif %}</span></summary>
+    {% include post-list.html posts=y.items compact=true %}
+  </details>
+  {%- endfor -%}
+{%- elsif mode == "thread" -%}
+  {%- assign tagged = live | where_exp: "p", "p.tags.size > 0" -%}
+  {%- assign loose = live | where_exp: "p", "p.tags.size == 0" -%}
+  {%- assign threads = tagged | group_by_exp: "p", "p.tags | first" | sort: "name" -%}
+  {%- for t in threads -%}
+  <details class="fold">
+    <summary><span class="fold-name">{{ t.name }}</span> <span class="fold-count">{{ t.items.size }} {% if t.items.size == 1 %}post{% else %}posts{% endif %}</span></summary>
+    {% include post-list.html posts=t.items compact=true %}
+  </details>
+  {%- endfor -%}
+  {%- if loose.size > 0 -%}
+  <details class="fold">
+    <summary><span class="fold-name">Other posts</span> <span class="fold-count">{{ loose.size }}</span></summary>
+    {% include post-list.html posts=loose compact=true %}
+  </details>
+  {%- endif -%}
+{%- elsif mode == "more" -%}
+  <div class="show-more-list">{% include post-list.html posts=live empty=include.empty %}</div>
+  <p class="show-more-wrap"><button type="button" class="show-more">Show older posts</button></p>
+  <script>
+  (function () {
+    var items = document.querySelectorAll('.show-more-list .post-list > li'), shown = 10, b = document.querySelector('.show-more');
+    function draw() { items.forEach(function (li, i) { li.hidden = i >= shown; }); b.parentNode.hidden = shown >= items.length; }
+    b.addEventListener('click', function () { shown += 10; draw(); });
+    draw();
+  })();
+  </script>
+{%- else -%}
+  {% include post-list.html posts=live empty=include.empty %}
+{%- endif -%}

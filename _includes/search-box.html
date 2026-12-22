@@ -1,0 +1,44 @@
+<section class="find">
+  <h2>Find a post</h2>
+  <form class="search" role="search" onsubmit="return false">
+    <label for="q" class="visually-hidden">Search the posts</label>
+    <input id="q" type="search" placeholder="Search titles, words and tags…" autocomplete="off">
+  </form>
+  <p class="find-links">Or browse <a href="{{ '/index-of-posts/' | relative_url }}">the index of every post</a>, or <a href="{{ '/tags/' | relative_url }}">the tags</a>.</p>
+  <ul class="search-results" aria-live="polite"></ul>
+</section>
+<script>
+(function () {
+  var q = document.getElementById('q'), out = document.querySelector('.search-results'), data = null;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function load() { if (!data) data = fetch('{{ "/search.json" | relative_url }}').then(function (r) { return r.json(); }); return data; }
+  function snippet(text, w) {
+    var i = text.toLowerCase().indexOf(w); if (i < 0) return text.slice(0, 140) + '…';
+    var s = Math.max(0, i - 60), piece = text.slice(s, i + 90);
+    return (s > 0 ? '…' : '') + esc(piece).replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>') + '…';
+  }
+  var tagsUrl = '{{ "/tags/" | relative_url }}';
+  function slug(t) { return t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, ''); }
+  function chips(g) { return (g && g.length) ? '<span class="post-tags small">' + g.map(function (t) { return '<a href="' + tagsUrl + '#' + slug(t) + '">' + esc(t) + '</a>'; }).join('') + '</span>' : ''; }
+  function run() {
+    var words = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (!words.length) { out.innerHTML = ''; return; }
+    load().then(function (posts) {
+      var hits = posts.map(function (p) {
+        var t = p.t.toLowerCase(), g = (p.g || []).join(' ').toLowerCase(), x = p.x.toLowerCase(), score = 0;
+        for (var i = 0; i < words.length; i++) {
+          var w = words[i], s = (t.indexOf(w) >= 0 ? 10 : 0) + (g.indexOf(w) >= 0 ? 6 : 0) + (x.indexOf(w) >= 0 ? 1 : 0);
+          if (!s) return null; score += s;
+        }
+        return { p: p, score: score };
+      }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+      out.innerHTML = hits.length ? hits.slice(0, 20).map(function (h) {
+        return '<li><a href="' + h.p.u + '">' + esc(h.p.t) + '</a> <span class="post-meta">' + h.p.d + '</span>' + chips(h.p.g) + '<span class="hit">' + snippet(h.p.x, words[0]) + '</span></li>';
+      }).join('') + (hits.length > 20 ? '<li class="post-meta">…and ' + (hits.length - 20) + ' more. Try another word to narrow it down.</li>' : '')
+        : '<li class="post-meta">Nothing found for that. Try another word, or browse the index.</li>';
+    });
+  }
+  q.addEventListener('focus', load);
+  q.addEventListener('input', run);
+})();
+</script>

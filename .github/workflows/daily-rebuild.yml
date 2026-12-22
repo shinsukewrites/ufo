@@ -1,0 +1,21 @@
+# Rebuilds the site every morning so that posts dated for today go live
+# on their day, even if nothing else changed. Can also be run by hand
+# from the Actions tab ("Run workflow").
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 06:00 UTC every day
+  workflow_dispatch:
+
+permissions:
+  pages: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask GitHub Pages to rebuild the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

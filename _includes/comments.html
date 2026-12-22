@@ -1,0 +1,20 @@
+{%- comment -%}
+EchoThread comments. They show only when site.echothread_shortname is set in _config.yml,
+and never on drafts or on posts with "comments: false" in their front matter.
+The key below is EchoThread's public site key, meant to sit in web pages.
+The identifier (date + file name) keeps each post's comments with it even if its address changes.
+{%- endcomment -%}
+{%- if site.echothread_shortname and site.echothread_shortname != "" and page.comments != false and page.draft != true -%}
+<section class="comments">
+  <h2>Comments</h2>
+  <div id="echothread"
+    data-shortname="{{ site.echothread_shortname }}"
+    data-api-key="{{ site.echothread_key }}"
+    data-identifier="{{ page.date | date: '%Y-%m-%d' }}-{{ page.slug }}"
+    data-page-url="{{ page.url | absolute_url }}"
+    data-lang="en"
+    data-theme="light"
+    data-accent-color="#2c4770"></div>
+  <script src="https://cdn.echothread.io/widget.js" async></script>
+</section>
+{%- endif -%}

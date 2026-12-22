@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /sitemap.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for p in site.pages -%}
+  {%- if p.sitemap == false or p.noindex or p.draft -%}{%- continue -%}{%- endif -%}
+  {%- unless p.url contains ".html" or p.url == "/" or p.url contains "/index-of-posts/" or p.url contains "/tags/" or p.url contains "/about/" or p.url contains "/fabrications/" or p.url contains "/offerings/" -%}{%- continue -%}{%- endunless -%}
+  {%- if p.url contains ".html" and p.url != "/index.html" -%}{%- continue -%}{%- endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc></url>
+{%- endfor -%}
+{%- for p in site.posts -%}
+  {%- if p.draft == true or p.sitemap == false -%}{%- continue -%}{%- endif %}
+  <url><loc>{{ p.url | absolute_url }}</loc><lastmod>{{ p.last_modified_at | default: p.date | date_to_xmlschema }}</lastmod></url>
+{%- endfor %}
+</urlset>

@@ -1,0 +1,38 @@
+# Site settings for Unquiet Fabrications and Offerings (U.F.O.)
+title: "Unquiet Fabrications and Offerings"
+short_title: "U.F.O."
+description: "Musings about writing, writers and thoughts on writing, with stories and offerings along the way."
+author: "Jim Miyamoto"
+
+# If you rename the repository, change baseurl to match the new name,
+# e.g. "/new-name". For a repository named shinsukewrites.github.io, use "".
+baseurl: ""
+url: "https://unquietfabrications.com"
+
+permalink: /:categories/:year/:month/:day/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+
+exclude:
+  - README.md
+  - HOW-TO-POST.md
+  - Gemfile
+  - Gemfile.lock
+
+# Comments (EchoThread). Empty shortname = comments off. A post can opt out with "comments: false".
+echothread_shortname: "unquietfabrications-com"
+echothread_key: "LHUlW15aIpiVMMcFFnioViQZVlYlylbnzh6oLTMwK-c"
+
+# Email sign-up (Buttondown). Put the Buttondown username here to show the form in the footer.
+buttondown_username: "unquietfabrications"
+subscribe_note: "Buttondown opens in a new tab. To finish, click the link in the email they send you. It can take a minute, and it may be in your spam folder."
+subscribe_line: "New posts by email, once a week at most."
+
+# How Fabrications and Offerings lay out their posts: year, thread, more, or empty for one long list.
+section_arrange: "year"

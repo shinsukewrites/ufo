@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- assign sec = page.categories | first -%}
+<article class="post">
+  {%- if page.draft %}<p class="draft-note">Draft: only people with this link can see it. It isn't listed anywhere on the site yet.</p>{% endif %}
+  <p class="kicker"><a href="{{ '/' | append: sec | append: '/' | relative_url }}">{{ sec | capitalize }}</a></p>
+  <h1>{{ page.title }}</h1>
+  <p class="post-meta">{{ page.date | date: "%-d %B %Y" }}{% if page.series %} · {{ page.series }}{% if page.part %}, part {{ page.part }}{% endif %}{% endif %}</p>
+  {%- if page.tags.size > 0 %}
+  <p class="post-tags">{% for t in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">{{ t }}</a>{% endfor %}</p>
+  {%- endif %}
+  {%- if page.content_note and page.content_note != "" %}
+  <p class="content-note">{{ page.content_note }}</p>
+  {%- endif %}
+  <div class="prose">
+    {%- if page.image %}{%- capture ip %}{% include thumb-path.html src=page.image %}{% endcapture %}
+    <p><img src="{{ ip | strip | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}"></p>{% endif %}
+    {{ content }}
+  </div>
+  {% include leaf.html motif="sycamore-seed" class="divider" %}
+  {% include connected.html %}
+  {%- comment -%} Next and previous: within a series, the next part; otherwise the next post by date. Above the comments. {%- endcomment -%}
+  {%- assign prevp = page.previous -%}{%- assign nextp = page.next -%}
+  {%- if page.series and page.part -%}
+    {%- assign prevp = nil -%}{%- assign nextp = nil -%}
+    {%- assign sp = site.posts | where: "series", page.series | where_exp: "p", "p.draft != true" -%}
+    {%- assign wantprev = page.part | minus: 1 -%}{%- assign wantnext = page.part | plus: 1 -%}
+    {%- for p in sp -%}{%- if p.part == wantprev -%}{%- assign prevp = p -%}{%- endif -%}{%- if p.part == wantnext -%}{%- assign nextp = p -%}{%- endif -%}{%- endfor -%}
+  {%- endif %}
+  <nav class="post-nav">
+    {%- if prevp and prevp.draft != true %}<a class="prev" href="{{ prevp.url | relative_url }}">← {{ prevp.title }}</a>{% endif -%}
+    {%- if nextp and nextp.draft != true %}<a class="next" href="{{ nextp.url | relative_url }}">{{ nextp.title }} →</a>{% endif -%}
+  </nav>
+  {% include comments.html %}
+</article>
